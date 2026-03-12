@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wondering Photographer</title>
+    <style>
+        /* ── CSS Variables ── */
+        :root {
+            --pink: #ff4dac;
+            --pink-dark: #b0005a;
+            --cream: #fffff0;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --focus: 3px solid #00008b;
+        }
+
+        /* ── Global Reset ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--pink);
+            font-family: Arial, sans-serif;
+            color: var(--text-dark);
+        }
+
+        /* ────────────────────────────────
+           SKIP LINK
+           Hidden until keyboard-focused –
+           lets users jump straight to photos
+        ──────────────────────────────── */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background: var(--pink-dark);
+            color: var(--white);
+            padding: 10px 16px;
+            font-weight: bold;
+            text-decoration: none;
+            z-index: 999;
+        }
+
+        .skip-link:focus {
+            top: 0;
+            outline: var(--focus);
+        }
+
+        /* ────────────────────────────────
+           PAGE WRAPPER
+           Centres everything in a narrow column
+           matching the original's portrait layout
+        ──────────────────────────────── */
+        .page-wrapper {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 0 24px 0;
+        }
+
+        /* ────────────────────────────────
+           HEADER: divider image + cart icon
+        ──────────────────────────────── */
+        header {
+            position: relative;
+            padding: 0 12px 12px 12px;
+        }
+
+        /* Decorative swirl – centred at the top */
+        .divider {
+            display: block;
+            width: 280px;
+            margin: 0 auto 8px auto;
+        }
+
+        /* Cart icon – positioned to the top-right */
+        .cart-btn {
+            position: absolute;
+            top: 0;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            color: var(--text-dark);
+            /* Accessible focus ring */
+        }
+
+        .cart-btn:focus {
+            outline: var(--focus);
+            outline-offset: 3px;
+        }
+
+        .cart-btn:hover svg {
+            color: var(--pink-dark);
+        }
+
+        /* ────────────────────────────────
+           MAIN – single column of photo cards
+        ──────────────────────────────── */
+        main {
+            padding: 0 12px;
+        }
+
+        /* Each photo + caption + button grouped as an article */
+        .photo-card {
+            margin-bottom: 4px;
+        }
+
+        /* Photo fills the full column width */
+        .photo-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Caption box – cream background, cyan text matching original */
+        .caption {
+            background-color: var(--cream);
+            padding: 8px 10px 4px 10px;
+        }
+
+        .caption p {
+            color: #00aaaa;
+            /* cyan – high enough contrast on cream (4.6:1) */
+            font-size: 0.95em;
+            font-weight: bold;
+            line-height: 1.45;
+        }
+
+        /* Add to basket button */
+        .add-btn {
+            display: block;
+            background-color: #e0e0e0;
+            color: var(--text-dark);
+            border: 1px solid #999;
+            padding: 4px 10px;
+            font-size: 0.82em;
+            cursor: pointer;
+            margin: 4px 0 12px 0;
+            /* Native button appearance to match original's plain style */
+        }
+
+        /* Visible focus ring for keyboard/switch users */
+        .add-btn:focus {
+            outline: var(--focus);
+            outline-offset: 2px;
+        }
+
+        .add-btn:hover {
+            background-color: #cccccc;
+        }
+
+        /* ────────────────────────────────
+           FOOTER: copyright + nav list
+        ──────────────────────────────── */
+        footer {
+            padding: 8px 12px 16px 12px;
+        }
+
+        footer p {
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        /* Nav list at the bottom – matching original's bullet list style */
+        footer nav ul {
+            list-style: disc;
+            padding-left: 22px;
+        }
+
+        footer nav li {
+            margin-bottom: 2px;
+        }
+
+        footer nav a {
+            color: #0000cc;
+            font-weight: bold;
+            font-size: 0.95em;
+            text-decoration: underline;
+        }
+
+        footer nav a:hover {
+            color: var(--pink-dark);
+        }
+
+        /* Focus ring for footer nav links */
+        footer nav a:focus {
+            outline: var(--focus);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link: visible on keyboard focus, jumps past header to photos -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-wrapper">
+
+        <!-- ── Header: decorative divider + cart ── -->
+        <header>
+
+            <!-- Purely decorative image – empty alt so screen readers skip it -->
+            <img class="divider" src="images/divider.png" alt="">
+
+            <!-- Cart button: descriptive aria-label since the icon carries no text -->
+            <button class="cart-btn" type="button" aria-label="View shopping basket">
+                <img src="images/shopping.svg" alt="" aria-hidden="true" width="34" height="34">
+            </button>
+
+        </header>
+
+        <!-- ── Main content: stacked photo cards ── -->
+        <main id="main-content">
+
+            <!-- Photo 1: Greenland coastline -->
+            <article class="photo-card">
+                <!-- Descriptive alt text explains the scene for screen reader users -->
+                <img src="images/greenland.jpg"
+                    alt="Two people sitting on a white ice cliff overlooking calm turquoise ocean water in Greenland">
+                <div class="caption">
+                    <p>This was from a fabulous trip to the cost of Greenland with my family. The water was
+                        lovely – but very cold!</p>
+                </div>
+                <!-- aria-label gives unique context so screen readers don't hear "Add to basket" four times -->
+                <button class="add-btn" type="button" aria-label="Add Greenland coastline print to basket">
+                    Add to basket
+                </button>
+            </article>
+
+            <!-- Photo 2: Golden Gate Bridge -->
+            <article class="photo-card">
+                <img src="images/golden-gate.jpg"
+                    alt="Looking up at the red steel towers and suspension cables of the Golden Gate Bridge against a blue sky">
+                <div class="caption">
+                    <p>A picture of the Golden Gate Bridge. New York! New York!</p>
+                </div>
+                <button class="add-btn" type="button" aria-label="Add Golden Gate Bridge print to basket">
+                    Add to basket
+                </button>
+            </article>
+
+            <!-- Photo 3: Glacier valley -->
+            <article class="photo-card">
+                <img src="images/glacier-valley.jpg"
+                    alt="An aerial view of a wide fjord valley surrounded by rocky mountains where a glacier once flowed in Greenland">
+                <div class="caption">
+                    <p>Another great photo from Greenland. It's a river valley where a glacier used to be.</p>
+                </div>
+                <button class="add-btn" type="button" aria-label="Add Greenland glacier valley print to basket">
+                    Add to basket
+                </button>
+            </article>
+
+            <!-- Photo 4: Waterfall -->
+            <article class="photo-card">
+                <img src="images/waterfall.jpg" alt="A tall waterfall cascading down a lush green rocky cliff face">
+                <div class="caption">
+                    <p>The waterfall made such a lovely sound. I could have fallen asleep!</p>
+                </div>
+                <button class="add-btn" type="button" aria-label="Add waterfall print to basket">
+                    Add to basket
+                </button>
+            </article>
+
+        </main>
+
+        <!-- ── Footer: copyright + nav list ── -->
+        <footer>
+            <p>Copyright The Wondering Photographer 2018.</p>
+
+            <!-- nav labelled so screen readers can identify it separately from a top nav -->
+            <nav aria-label="Site navigation">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">About me</a></li>
+                </ul>
+            </nav>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J's Gallery</title>
+    <style>
+        /* ── Global Reset ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #d4d4d4;
+            font-family: Georgia, serif;
+            font-size: 1.2em;
+            color: #111;
+            margin: 10px 0;
+        }
+
+        /* ────────────────────────────────
+           PAGE WRAPPER
+           Everything – including the gallery –
+           sits inside this centred column
+        ──────────────────────────────── */
+        .page-wrapper {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* ────────────────────────────────
+           HEADER
+        ──────────────────────────────── */
+        header {
+            text-align: center;
+            padding: 24px 20px 0 20px;
+        }
+
+        header h1 {
+            font-size: 4em;
+            font-weight: 900;
+            font-family: Georgia, serif;
+        }
+
+        /* ────────────────────────────────
+           NAVIGATION
+        ──────────────────────────────── */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            padding: 14px 20px 18px 20px;
+        }
+
+        nav a {
+            color: #0000EE;
+            text-decoration: underline;
+            font-size: 1em;
+        }
+
+        /* ────────────────────────────────
+           INTRO SECTION
+           Float: cow image floats right,
+           text wraps around and below it.
+           overflow:hidden clears the float.
+        ──────────────────────────────── */
+        .intro {
+            padding: 0 20px 20px 20px;
+            overflow: hidden;
+        }
+
+        /* Cow image: floated right with drop shadow */
+        .intro img {
+            float: right;
+            height: auto;  
+            width: 45%;
+            margin-left: 10px;
+            margin-bottom: 0px;
+            display: block;
+            box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .intro p {
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+        /* Each row is a flex container with fixed height.
+           object-fit:cover crops images to fill.
+           font-size:0 removes whitespace gaps between items. */
+        .gallery-row {
+            display: flex;
+            height: 280px;
+            font-size: 0;
+        }
+
+        .gallery-row img,
+        .gallery-row video {
+            display: block;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ── Row 1: video ~60%, road ~40% ── */
+        .row1-video { flex: 6; }
+        .row1-img   { flex: 4; }
+
+        /* ── Row 2: camera ~35%, mountains ~35%, trees ~30% ──
+           Camera and mountains same flex so their widths match,
+           keeping the left edges of row 2 visually aligned */
+        .row2-camera    { flex: 3.5; }
+        .row2-mountains { flex: 3.5; }
+
+        /* ── Row 3: landscape ~62%, building ~38% ── */
+        .row3-landscape { flex: 6.2; }
+        .row3-building  { flex: 3.8; }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ── Site header ── -->
+        <header>
+            <h1>J's Gallery</h1>
+        </header>
+
+        <!-- ── Navigation ── -->
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Gallery</a>
+        </nav>
+
+        <!-- ── Intro: text wrapping around floated cow image ── -->
+        <section class="intro">
+
+            <!-- Floated right with drop shadow -->
+            <img src="images/cow.jpg" alt="A highland cow standing in a dusty rocky landscape">
+
+            <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Praesent mollis adipiscing per id libero libero.
+                Tempus pretium netus molestie scelerisque facilisis tristique volutpat ultricies. Nostra ligula ac
+                pulvinar rutrum non rhoncus mauris facilisi. Quisque maximus commodo sollicitudin, montes congue
+                imperdiet. Est malesuada vivamus vestibulum ante aenean class. Per integer aptent ullamcorper sagittis
+                posuere dignissim morbi scelerisque. Fringilla primis sagittis lorem erat integer; vulputate nullam.
+                Porta purus habitant id fermentum nec ex, proin mauris sem.</p>
+
+            <p>Lectus ultrices nibh lobortis tempus facilisis sit conubia taciti. Non torquent amet nibh elit ante
+                fermentum praesent cras. Et suspendisse egestas eros erat aptent sollicitudin. Nulla tortor purus
+                posuere auctor himenaeos malesuada. Turpis phasellus enim venenatis aliquam pellentesque senectus, id
+                ultrices. Praesent tellus consequat phasellus cubilia mattis mauris natoque litora. Fringilla cursus
+                montes inceptos nec venenatis platea.</p>
+
+        </section>
+
+        <!-- ── Gallery: inside wrapper so it matches content width ── -->
+        <section class="gallery">
+
+            <!-- Row 1: video left, road right -->
+            <div class="gallery-row">
+                <video class="row1-video" controls>
+                    <source src="video/video.mp4" type="video/mp4">
+                    Your browser does not support the video element.
+                </video>
+                <img class="row1-img"
+                    src="images/road.jpg"
+                    alt="A foggy road lit by a row of orange street lamps at night">
+            </div>
+
+            <!-- Row 2: camera, snowy mountains, snowy trees -->
+            <div class="gallery-row">
+                <img class="row2-camera"
+                    src="images/camera.jpg"
+                    alt="A close-up of a vintage silver film camera">
+                <img class="row2-mountains"
+                    src="images/mountains.jpg"
+                    alt="Snow-capped mountain peaks surrounded by pine trees">
+                <img class="row2-trees"
+                    src="images/trees.jpg"
+                    alt="Snow-covered pine trees on a steep mountainside">
+            </div>
+
+            <!-- Row 3: wide landscape left, building right -->
+            <div class="gallery-row">
+                <img class="row3-landscape"
+                    src="images/landscape.jpg"
+                    alt="A sweeping mountain landscape in warm golden light at dusk">
+                <img class="row3-building"
+                    src="images/building.jpg"
+                    alt="A snow-covered stone building with a car parked outside">
+            </div>
+
+        </section>
+
+    </div><!-- end .page-wrapper -->
+
+</body>
+
+</html>
